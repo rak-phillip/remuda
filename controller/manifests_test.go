@@ -210,6 +210,18 @@ func TestBackendDeployment(t *testing.T) {
 		t.Errorf("CATTLE_UI_DASHBOARD_INDEX = %q", env["CATTLE_UI_DASHBOARD_INDEX"])
 	}
 
+	// Whole repository URLs: Rancher only appends the repo name to its own
+	// default, so a base URL here would clone github.com/rancher/ and fail.
+	for name, want := range map[string]string{
+		"CATTLE_CHART_DEFAULT_URL":         "https://github.com/rancher/charts",
+		"CATTLE_PARTNER_CHART_DEFAULT_URL": "https://github.com/rancher/partner-charts",
+		"CATTLE_RKE2_CHART_DEFAULT_URL":    "https://github.com/rancher/rke2-charts",
+	} {
+		if env[name] != want {
+			t.Errorf("%s = %q, want %q", name, env[name], want)
+		}
+	}
+
 	// Taken from the Secret rather than inlined, so the password is not readable
 	// to anyone who can read a Deployment.
 	var bootstrap *corev1.EnvVar

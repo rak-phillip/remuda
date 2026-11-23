@@ -55,6 +55,22 @@ const (
 	PrimeEnvValue = "prime"
 )
 
+// Where the backend clones its three system ClusterRepos from, keyed by the
+// env var for each repo's *-chart-default-url setting. Rancher's default is the
+// git.rancher.io mirror, which has been flaky and lags GitHub on branches:
+// head's chart-default-branch moved to "staging" (rancher/rancher#58880), the
+// mirror has no such branch, and without rancher-charts no system chart
+// installs -- remotedialer-proxy included, so the imperative API is never
+// reached and Rancher exits after five minutes. The partner and RKE2 repos do
+// not block startup, but they share the mirror's outages. Rancher uses a
+// non-default URL verbatim, so each value is the whole repository URL, not a
+// base.
+var chartRepoURLs = []corev1.EnvVar{
+	{Name: "CATTLE_CHART_DEFAULT_URL", Value: "https://github.com/rancher/charts"},
+	{Name: "CATTLE_PARTNER_CHART_DEFAULT_URL", Value: "https://github.com/rancher/partner-charts"},
+	{Name: "CATTLE_RKE2_CHART_DEFAULT_URL", Value: "https://github.com/rancher/rke2-charts"},
+}
+
 // inotify limits to raise on the node before a backend starts. Counted per-uid
 // across the whole host and not namespaced, so every nested k3s on a node draws
 // from one budget -- which is what made exhaustion look intermittent.
@@ -599,6 +615,8 @@ func (s *renderSpec) backendEnv() []corev1.EnvVar {
 			},
 		},
 	}
+
+	env = append(env, chartRepoURLs...)
 
 	// Same image either way: /rancherversion reports RancherPrime from this
 	// variable alone, and the backend's Prime-only gates read it too.
