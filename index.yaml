@@ -13,8 +13,37 @@ entries:
       catalog.cattle.io/ui-component: plugins
       catalog.cattle.io/ui-extensions-version: '>= 3.0.0 < 4.0.0'
     apiVersion: v2
+    appVersion: 0.3.3
+    created: "2026-12-07T22:44:50.928952013Z"
+    description: Deploy a Rancher instance running a dashboard branch, so QA and design
+      can review WIP work
+    digest: ba103f54e68012e6a9d0302e858a1731b7a022600b900456e091f5666b7a97cc
+    home: https://github.com/rak-phillip/remuda
+    icon: https://raw.githubusercontent.com/rak-phillip/remuda/main/icon.svg
+    keywords:
+    - rancher
+    - dashboard
+    - development
+    - preview
+    name: remuda
+    type: application
+    urls:
+    - assets/remuda/remuda-0.3.3.tgz
+    version: 0.3.3
+  - annotations:
+      catalog.cattle.io/certified: rancher
+      catalog.cattle.io/display-name: Remuda
+      catalog.cattle.io/kube-version: '>= v1.26.0-0'
+      catalog.cattle.io/namespace: cattle-ui-plugin-system
+      catalog.cattle.io/os: linux
+      catalog.cattle.io/permits-os: linux, windows
+      catalog.cattle.io/rancher-version: '>= 2.10.0'
+      catalog.cattle.io/scope: management
+      catalog.cattle.io/ui-component: plugins
+      catalog.cattle.io/ui-extensions-version: '>= 3.0.0 < 4.0.0'
+    apiVersion: v2
     appVersion: 0.3.2
-    created: "2026-10-30T22:17:26.406369175Z"
+    created: "2026-12-07T22:44:50.928728305Z"
     description: Deploy a Rancher instance running a dashboard branch, so QA and design
       can review WIP work
     digest: a743a5b7a20b28142cb753353518db186dc9454030cfb512d4b6ed0b21cadf67
@@ -43,7 +72,7 @@ entries:
       catalog.cattle.io/ui-extensions-version: '>= 3.0.0 < 4.0.0'
     apiVersion: v2
     appVersion: 0.3.0
-    created: "2026-10-30T22:17:26.406141576Z"
+    created: "2026-12-07T22:44:50.928531867Z"
     description: Deploy a Rancher instance running a dashboard branch, so QA and design
       can review WIP work
     digest: 4f85708bf9672b5aa99602be283bd8b33494bc9498e3481286ca848294aae1ef
@@ -72,7 +101,7 @@ entries:
       catalog.cattle.io/ui-extensions-version: '>= 3.0.0 < 4.0.0'
     apiVersion: v2
     appVersion: 0.2.1
-    created: "2026-10-30T22:17:26.405906873Z"
+    created: "2026-12-07T22:44:50.928328779Z"
     description: Deploy a Rancher instance running a dashboard branch, so QA and design
       can review WIP work
     digest: 0776d0ebec1d6c3bf4413678463b409155134d622c27d5d3d796747b44699b43
@@ -101,7 +130,7 @@ entries:
       catalog.cattle.io/ui-extensions-version: '>= 3.0.0 < 4.0.0'
     apiVersion: v2
     appVersion: 0.2.0
-    created: "2026-10-30T22:17:26.405703302Z"
+    created: "2026-12-07T22:44:50.928126683Z"
     description: Deploy a Rancher instance running a dashboard branch, so QA and design
       can review WIP work
     digest: 711ff0aa96a24fb28f93360b1a705ba0f1db3b8777e69f9119535f59b2a16f5a
@@ -130,7 +159,7 @@ entries:
       catalog.cattle.io/ui-extensions-version: '>= 3.0.0 < 4.0.0'
     apiVersion: v2
     appVersion: 0.1.7
-    created: "2026-10-30T22:17:26.405478926Z"
+    created: "2026-12-07T22:44:50.927922714Z"
     description: Deploy a Rancher instance running a dashboard branch, so QA and design
       can review WIP work
     digest: 2c11bfbcff312345fdc1bb5e83fa396a15bd39da237739fdff726ad158bc4a64
@@ -159,7 +188,7 @@ entries:
       catalog.cattle.io/ui-extensions-version: '>= 3.0.0 < 4.0.0'
     apiVersion: v2
     appVersion: 0.1.6
-    created: "2026-10-30T22:17:26.40528166Z"
+    created: "2026-12-07T22:44:50.927709641Z"
     description: Deploy a Rancher instance running a dashboard branch, so QA and design
       can review WIP work
     digest: 05e0d3da539adc00551fa6e0f7eaef515c2f10605e9036822852fff620f3ce57
@@ -188,7 +217,7 @@ entries:
       catalog.cattle.io/ui-extensions-version: '>= 3.0.0 < 4.0.0'
     apiVersion: v2
     appVersion: 0.1.5
-    created: "2026-10-30T22:17:26.405073921Z"
+    created: "2026-12-07T22:44:50.927523799Z"
     description: Deploy a Rancher instance running a dashboard branch, so QA and design
       can review WIP work
     digest: d15691d5956fdfc1a2021a18162f48e336630e3e596a3f29ffb5d4643e54314d
@@ -217,7 +246,7 @@ entries:
       catalog.cattle.io/ui-extensions-version: '>= 3.0.0 < 4.0.0'
     apiVersion: v2
     appVersion: 0.1.4
-    created: "2026-10-30T22:17:26.404831445Z"
+    created: "2026-12-07T22:44:50.927332679Z"
     description: Deploy a Rancher instance running a dashboard branch, so QA and design
       can review WIP work
     digest: df50e2c293161bbb4d47425b94770e04a2ca55ac4221d3f85f08843029f6f3ab
@@ -246,7 +275,7 @@ entries:
       catalog.cattle.io/ui-extensions-version: '>= 3.0.0 < 4.0.0'
     apiVersion: v2
     appVersion: 0.1.3
-    created: "2026-10-30T22:17:26.404599881Z"
+    created: "2026-12-07T22:44:50.927137813Z"
     description: Deploy a Rancher instance running a dashboard branch, so QA and design
       can review WIP work
     digest: e0a427df55bafd3dfbdaa56b36505441324d08dc833ae4c561dd975a13fbf236
@@ -275,7 +304,7 @@ entries:
       catalog.cattle.io/ui-extensions-version: '>= 3.0.0 < 4.0.0'
     apiVersion: v2
     appVersion: 0.1.2
-    created: "2026-10-30T22:17:26.40437212Z"
+    created: "2026-12-07T22:44:50.926945271Z"
     description: Deploy a Rancher instance running a dashboard branch, so QA and design
       can review WIP work
     digest: 43b6a79d7c848671a47c8e84392a6fccdcd9c01f382c021c488eb4053db38af3
@@ -304,7 +333,7 @@ entries:
       catalog.cattle.io/ui-extensions-version: '>= 3.0.0 < 4.0.0'
     apiVersion: v2
     appVersion: 0.1.1
-    created: "2026-10-30T22:17:26.404152111Z"
+    created: "2026-12-07T22:44:50.926727511Z"
     description: Deploy a Rancher instance running a dashboard branch, so QA and design
       can review WIP work
     digest: 0813189280688387f4a119c9c17510b2ad4a0e2b2c7026d8fd68d5698d607045
@@ -333,7 +362,7 @@ entries:
       catalog.cattle.io/ui-extensions-version: '>= 3.0.0 < 4.0.0'
     apiVersion: v2
     appVersion: 0.1.0
-    created: "2026-10-30T22:17:26.403876536Z"
+    created: "2026-12-07T22:44:50.926529151Z"
     description: Deploy a Rancher instance running a dashboard branch, so QA and design
       can review WIP work
     digest: 647bf18d1f516795e9bd63b831ff82685141c27ae42e242577150a403da4cf26
@@ -355,8 +384,26 @@ entries:
       catalog.cattle.io/namespace: cattle-remuda-system
       catalog.cattle.io/release-name: remuda-controller
     apiVersion: v2
+    appVersion: 0.3.3
+    created: "2026-12-07T22:44:50.932657762Z"
+    description: Keeps Remuda's cross-cluster hop pointing at current downstream node
+      addresses.
+    digest: d581198b5c5513050762cf0e416760cf6385e3bae740758eab4dc0986173e308
+    home: https://github.com/rak-phillip/remuda
+    name: remuda-controller
+    sources:
+    - https://github.com/rak-phillip/remuda
+    type: application
+    urls:
+    - assets/remuda-controller/remuda-controller-0.3.3.tgz
+    version: 0.3.3
+  - annotations:
+      catalog.cattle.io/certified: rancher
+      catalog.cattle.io/namespace: cattle-remuda-system
+      catalog.cattle.io/release-name: remuda-controller
+    apiVersion: v2
     appVersion: 0.3.2
-    created: "2026-10-30T22:17:26.410592899Z"
+    created: "2026-12-07T22:44:50.932323692Z"
     description: Keeps Remuda's cross-cluster hop pointing at current downstream node
       addresses.
     digest: 069e62a77557e57c28b60212f7c5713ffff7c60f2c55a549be314ccd67eef1aa
@@ -374,7 +421,7 @@ entries:
       catalog.cattle.io/release-name: remuda-controller
     apiVersion: v2
     appVersion: 0.3.0
-    created: "2026-10-30T22:17:26.410228276Z"
+    created: "2026-12-07T22:44:50.932033316Z"
     description: Keeps Remuda's cross-cluster hop pointing at current downstream node
       addresses.
     digest: a177dcd0fea18746bba104cd1add5d05f702f9161034d9527ee03bbc54c69068
@@ -392,7 +439,7 @@ entries:
       catalog.cattle.io/release-name: remuda-controller
     apiVersion: v2
     appVersion: 0.2.1
-    created: "2026-10-30T22:17:26.409862384Z"
+    created: "2026-12-07T22:44:50.931730542Z"
     description: Keeps Remuda's cross-cluster hop pointing at current downstream node
       addresses.
     digest: 567ba60e6245159590ddc02336f45f44e29b4bde6e0229f3a3650f499cf323c6
@@ -410,7 +457,7 @@ entries:
       catalog.cattle.io/release-name: remuda-controller
     apiVersion: v2
     appVersion: 0.2.0
-    created: "2026-10-30T22:17:26.409512603Z"
+    created: "2026-12-07T22:44:50.931452324Z"
     description: Keeps Remuda's cross-cluster hop pointing at current downstream node
       addresses.
     digest: a1d21fd7b6c2c3386de621ab44f35876c1414ef9e1187cbb93ecd37d407efe7b
@@ -428,7 +475,7 @@ entries:
       catalog.cattle.io/release-name: remuda-controller
     apiVersion: v2
     appVersion: 0.1.7
-    created: "2026-10-30T22:17:26.409160679Z"
+    created: "2026-12-07T22:44:50.931178182Z"
     description: Keeps Remuda's cross-cluster hop pointing at current downstream node
       addresses.
     digest: 8907773f46b1bfa7d91482a5062311dae8f0474084934f48f9ead686cebca839
@@ -446,7 +493,7 @@ entries:
       catalog.cattle.io/release-name: remuda-controller
     apiVersion: v2
     appVersion: 0.1.6
-    created: "2026-10-30T22:17:26.408913281Z"
+    created: "2026-12-07T22:44:50.930991509Z"
     description: Keeps Remuda's cross-cluster hop pointing at current downstream node
       addresses.
     digest: 11af4e0c38e84785026684c5b8a1db0973a965bd415791aa9d4bd16c16ed68bc
@@ -464,7 +511,7 @@ entries:
       catalog.cattle.io/release-name: remuda-controller
     apiVersion: v2
     appVersion: 0.1.5
-    created: "2026-10-30T22:17:26.408685267Z"
+    created: "2026-12-07T22:44:50.930759729Z"
     description: Keeps Remuda's cross-cluster hop pointing at current downstream node
       addresses.
     digest: 1feb5de4681ec781db0edad0211bbc127c87474a723f192b6a1ed7b6837b5b4a
@@ -482,7 +529,7 @@ entries:
       catalog.cattle.io/release-name: remuda-controller
     apiVersion: v2
     appVersion: 0.1.4
-    created: "2026-10-30T22:17:26.408480127Z"
+    created: "2026-12-07T22:44:50.929983215Z"
     description: Keeps Remuda's cross-cluster hop pointing at current downstream node
       addresses.
     digest: cbba59fd6d03fc6c9099d9d00ec1ecdb3a4d2c174849113be7310fa668d8e35f
@@ -500,7 +547,7 @@ entries:
       catalog.cattle.io/release-name: remuda-controller
     apiVersion: v2
     appVersion: 0.1.3
-    created: "2026-10-30T22:17:26.408250927Z"
+    created: "2026-12-07T22:44:50.929785405Z"
     description: Keeps Remuda's cross-cluster hop pointing at current downstream node
       addresses.
     digest: 4b73db65ed1efcb817a63be38207d6b6cef0afa7fcf510ffa810f6c4d5b27023
@@ -518,7 +565,7 @@ entries:
       catalog.cattle.io/release-name: remuda-controller
     apiVersion: v2
     appVersion: 0.1.2
-    created: "2026-10-30T22:17:26.40799133Z"
+    created: "2026-12-07T22:44:50.929569529Z"
     description: Keeps Remuda's cross-cluster hop pointing at current downstream node
       addresses.
     digest: 0c6919d4ac31d969112a9c686635a4a57d7010eab1268c4d7f77a8b0548bf20e
@@ -536,7 +583,7 @@ entries:
       catalog.cattle.io/release-name: remuda-controller
     apiVersion: v2
     appVersion: 0.1.1
-    created: "2026-10-30T22:17:26.407378972Z"
+    created: "2026-12-07T22:44:50.929367092Z"
     description: Keeps Remuda's cross-cluster hop pointing at current downstream node
       addresses.
     digest: 76f3f8e63fb1238b913b2f6b85a5b94031f515af72500a9769b56afbea7a0fb4
@@ -554,7 +601,7 @@ entries:
       catalog.cattle.io/release-name: remuda-controller
     apiVersion: v2
     appVersion: 0.1.0
-    created: "2026-10-30T22:17:26.406594445Z"
+    created: "2026-12-07T22:44:50.929169412Z"
     description: Keeps Remuda's cross-cluster hop pointing at current downstream node
       addresses.
     digest: bc844b05d0507f1d2976d2c3ff72b60a58b96f664e65e0c609d3c8be540ccb5b
@@ -566,4 +613,4 @@ entries:
     urls:
     - assets/remuda-controller/remuda-controller-0.1.0.tgz
     version: 0.1.0
-generated: "2026-10-30T22:17:26.403425967Z"
+generated: "2026-12-07T22:44:50.926182452Z"
