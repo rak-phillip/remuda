@@ -81,6 +81,14 @@ to install its system charts. `create` follows it and prints each state change. 
 not ready` throughout that window is the nested cluster still coming up, not a fault — never report it
 as a failure.
 
+**Once the URL answers, `create` and `wait` finish Rancher's first-run setup through the API**, as the
+setup page would: they accept the Rancher EULA, set `server-url` to the environment's URL (unless it is
+already set) and turn off `first-login`. The first login then goes straight to the home page, so a
+browser check never stops on the EULA checkbox. The `setup` line says what happened; `already done` on
+a later `wait` is normal. If it prints `not done`, pass that line to the user with the setup URL it
+names. Pass `--keep-first-run` when the setup page itself is what is being tested. Environments with
+`--backend-url` are skipped: that Rancher is already set up.
+
 Do not start several environments at once without saying what it costs: a build needs ~5.5 GiB and 4
 CPUs, and one build at a time is comfortable on an 8-CPU node. Each environment also writes roughly
 8 GB to its node's disk, or 4 GB with `--backend-url`, whatever its volume sizes say.

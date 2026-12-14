@@ -70,3 +70,15 @@ test('--backend-url must be an origin', () => {
   assert.equal(code, 1);
   assert.match(text, /the Rancher's address alone/);
 });
+
+test('create and wait take --keep-first-run as a switch, and other commands refuse it', () => {
+  for (const command of ['create', 'wait']) {
+    const { text } = remuda(command, 'x', '--keep-first-run');
+
+    assert.doesNotMatch(text, /does not take/, `${ command }: ${ text }`);
+    assert.match(text, /no Rancher configured/, `${ command } should parse the flag and go on to connect`);
+  }
+
+  assert.match(remuda('wait', 'x', '--keep-first-run=yes').text, /--keep-first-run is a switch/);
+  assert.match(remuda('get', 'x', '--keep-first-run').text, /get does not take --keep-first-run/);
+});

@@ -12,6 +12,7 @@ import { readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { remudaClient, RemudaError } from './client.mjs';
+import { SETUP_PATH, completeFirstRun, worthRetrying } from './firstrun.mjs';
 import {
   DOWNSTREAM_PINS, ESTIMATED_DISK_GB, HOST_CLUSTER, backendOrigin, cloneUrl, detectAgent, diskShortfall,
   environmentFor, environmentName, line, missingPins, repoSlug, summarize,
@@ -144,9 +145,9 @@ const FLAGS = {
   get:    {},
   create: {
     name: 'value', branch: 'value', repo: 'value', cluster: 'value', owner: 'value', backendUrl: 'value',
-    timeout: 'value', prime: 'bool', noWait: 'bool', print: 'bool', force: 'bool',
+    timeout: 'value', prime: 'bool', noWait: 'bool', print: 'bool', force: 'bool', keepFirstRun: 'bool',
   },
-  wait:     { timeout: 'value' },
+  wait:     { timeout: 'value', keepFirstRun: 'bool' },
   rebuild:  {},
   stop:     {},
   start:    {},
@@ -277,6 +278,51 @@ async function follow(api, name, minutes) {
   console.log(`still not answering after ${ minutes }m -- check the build Job and the backend pod`);
 
   return api.get(name);
+}
+
+/**
+ * Finish Rancher's first-run setup through the API, so the first login skips the setup page and its EULA box.
+ *
+ * Only for an environment with a backend of its own that answers: one fronting an existing Rancher
+ * (`--backend-url`) is that Rancher, already set up. The URL answering is not the API being ready -- the nested
+ * cluster can still answer 503 for a few minutes -- so a 5xx or no answer is retried for up to five minutes.
+ */
+async function firstRun(env, password, keep) {
+  const s = summarize(env);
+
+  if (s.backend || !s.url || !password) {
+    return;
+  }
+
+  if (keep) {
+    console.log(`setup     left for you (--keep-first-run): ${ s.url }${ SETUP_PATH }`);
+
+    return;
+  }
+
+  const deadline = Date.now() + (5 * 60_000);
+
+  for (;;) {
+    try {
+      const done = await completeFirstRun({ url: s.url, password });
+
+      console.log(done.alreadyDone ? 'setup     already done' : `setup     done: EULA accepted, first login skips the setup page${ done.serverUrlSet ? `, server-url ${ s.url }` : '' }`);
+
+      if (done.warning) {
+        console.log(`  ! ${ done.warning }`);
+      }
+
+      return;
+    } catch (e) {
+      if (!worthRetrying(e) || Date.now() > deadline) {
+        console.log(`setup     not done: ${ e.message } -- finish it at ${ s.url }${ SETUP_PATH }`);
+
+        return;
+      }
+    }
+
+    await new Promise((r) => setTimeout(r, 15_000));
+  }
 }
 
 const COMMANDS = {
@@ -415,8 +461,13 @@ const COMMANDS = {
     }
 
     const env = opts.noWait ? environment : await follow(api, body.metadata.name, Number(opts.timeout || 20));
+    const password = await api.password(env).catch(() => '');
 
-    report(env, await api.password(env).catch(() => ''));
+    report(env, password);
+
+    if (!opts.noWait) {
+      await firstRun(env, password, opts.keepFirstRun);
+    }
   },
 
   async wait(argv) {
@@ -424,8 +475,10 @@ const COMMANDS = {
     const { api } = connect();
     const name = opts._[0] || die('wait needs a name');
     const env = await follow(api, name, Number(opts.timeout || 20));
+    const password = await api.password(env).catch(() => '');
 
-    report(env, await api.password(env).catch(() => ''));
+    report(env, password);
+    await firstRun(env, password, opts.keepFirstRun);
   },
 
   async rebuild(argv) {
@@ -489,9 +542,10 @@ const USAGE = `remuda <command> [--help]
          [--backend-url URL]   only build the UI, in front of an existing Rancher
          [--prime]             run the backend as Rancher Prime
          [--no-wait] [--timeout 20] [--print] [--force]
+         [--keep-first-run]    leave Rancher's setup page and EULA box for a person
   list
   get <name>                 state, URL and login
-  wait <name> [--timeout 20]
+  wait <name> [--timeout 20] [--keep-first-run]
   rebuild <name>             build the branch's current head again
   stop <name> | start <name>
   delete <name>
@@ -501,6 +555,11 @@ const USAGE = `remuda <command> [--help]
 create builds from this checkout's remote and branch unless --repo/--branch say
 otherwise. --print shows the Environment without creating it. --force skips the
 pushed-branch and disk checks.
+
+Once a new environment answers, create and wait finish Rancher's first-run setup
+through the API: they accept the EULA, set server-url and turn off first-login,
+so the first login goes straight to the home page. --keep-first-run skips that,
+for testing the setup page itself.
 
 Configuration: RANCHER_URL, REMUDA_TOKEN, REMUDA_CLUSTER, PIN_*, REMUDA_DRY_RUN=1,
 or ${ CONFIG_PATH }`;

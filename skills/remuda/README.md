@@ -106,3 +106,8 @@ environment is made of, and deleting the Environment collects them.
 
 The environment's URL is public and its Rancher is a real one. The skill prints the bootstrap password
 to the terminal and nowhere else; treat environments as exposed.
+
+`create` and `wait` also finish a new environment's first-run setup, accepting the Rancher EULA for
+whoever created it. They log in to the environment's own Rancher as `admin` with the bootstrap password,
+so the token above needs nothing more. The session they use is logged out afterwards. `--keep-first-run`
+leaves the setup page in place.
